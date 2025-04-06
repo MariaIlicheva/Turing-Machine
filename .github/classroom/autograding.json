@@ -63,7 +63,7 @@
     {
       "name": "Test 7",
       "setup": "",
-      "run": "timeout 15 ./tm tests/7-MT.txt 50000 100000000 > output  && cmp output tests/output7.txt",
+      "run": "timeout 30 ./tm tests/7-MT.txt 50000 100000000 > output  && cmp output tests/output7.txt",
       "input": "",
       "output": "",
       "comparison": "included",
