@@ -34,11 +34,12 @@ int main(int argc, char* argv[]){
 		}
 
 		char * result = new char[tape_size];
+		memset(result, 0, tape_size);
 		int i = 0;
 		start = TM.getHeadPos();
 		//std::cout << "start: " << start << " last: " << last << '\n';
 		while (true) {
-			result[i] += tape[start];
+			result[i] = tape[start];
 			//std::cout << result << std::endl;
 			i++;
 			if (start == last) {
