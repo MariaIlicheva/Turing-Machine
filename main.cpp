@@ -14,7 +14,7 @@ int main(int argc, char* argv[]){
 
 	try {
         TuringMachine TM(tape_size, filename);
-        std::string tape(tape_size, '0'); // создали ленту из нулей
+        std::string tape(tape_size, '0');
 
 		ull max_s = TM.calc(tape, max_steps);
 		if (max_s >= max_steps) {
@@ -28,10 +28,12 @@ int main(int argc, char* argv[]){
 			if (tape[start] == '1') last = start;
 			start = (start + 1) % tape_size;
 		}
-		if (last == -1) std::cout << 0;
+		if (last == -1) {
+			std::cout << 0;
+			return 0;
+		}
 
 		char * result = new char[tape_size];
-		//last -= 1;
 		int i = 0;
 		start = TM.getHeadPos();
 		//std::cout << "start: " << start << " last: " << last << '\n';
@@ -39,7 +41,6 @@ int main(int argc, char* argv[]){
 			result[i] += tape[start];
 			//std::cout << result << std::endl;
 			i++;
-
 			if (start == last) {
 				break;
 			}
