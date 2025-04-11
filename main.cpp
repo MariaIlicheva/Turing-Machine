@@ -21,7 +21,7 @@ int main(int argc, char* argv[]){
 			std::cout << "Not applicable\n";
 			return 0;
 		}
-		std::cout << max_s << std::endl;
+		std::cout << max_s << '\n';
 		int start = TM.getHeadPos();
 		int last = -1;
 		for (int i = 0; i < tape_size; ++i) {
@@ -47,8 +47,8 @@ int main(int argc, char* argv[]){
 			start = (start + 1) % tape_size;
 			//std::cout << "start " <<  start << '\n';
 		}
-		result[i+1] = '\0';
-		std::cout << result << std::endl;
+		result[i] = '\0';
+		std::cout << result << '\n';
 		delete[] result;
 
     } catch (...) {
