@@ -2,6 +2,7 @@
 #include <string>
 #include <fstream>
 #include <iostream>
+#include <cstring>
 #define ull unsigned long long
 
 TuringMachine::TuringMachine(int tape_size, const char* filename) 
