@@ -130,10 +130,7 @@ ull TuringMachine::calc(std::string &tape, ull maxsteps) {
 			break;
 		}
 	}
-	if (current_state_ >= maxsteps) {
-        std::cerr << "Not applicable";
-		throw std::out_of_range("ea");
-    }
+	
 	return current_step_;
 }
 

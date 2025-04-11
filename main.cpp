@@ -10,12 +10,18 @@ int main(int argc, char* argv[]){
 	const char* filename = argv[1];
 	int tape_size = std::stoi(argv[2]);
 	ull max_steps = std::stoull(argv[3]);
+	
 
 	try {
         TuringMachine TM(tape_size, filename);
         std::string tape(tape_size, '0'); // создали ленту из нулей
 
-		std::cout << TM.calc(tape, max_steps) << std::endl;
+		ull max_s = TM.calc(tape, max_steps);
+		if (max_s >= max_steps) {
+			std::cout << "Not applicable\n";
+			return 0;
+		}
+		std::cout << max_s << std::endl;
 		int start = TM.getHeadPos();
 		int last = -1;
 		for (int i = 0; i < tape_size; ++i) {
@@ -41,10 +47,11 @@ int main(int argc, char* argv[]){
 			//std::cout << "start " <<  start << '\n';
 		}
 		result[i+1] = '\0';
-		std::cout << result;
+		std::cout << result << std::endl;
 		delete[] result;
 
     } catch (...) {
+		
         return 0;
     }
   	return 0;
