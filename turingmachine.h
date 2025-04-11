@@ -35,7 +35,7 @@ public:
     TuringMachine &operator=(const TuringMachine &other);
 
     ull calc(std::string &tape, ull maxsteps);
-	int getHeadPos() { return head_pos_; }
+	int getHeadPos() const { return head_pos_; }
 	
 };
 

@@ -65,23 +65,29 @@ void TuringMachine::load_rules(const char* filename) { //вызывается в
 		} else {
 			rules_[2*rule.curr_state_+1] = rule;
 		}
-
 	}
 	file.close(); 
 }
 
 
 bool TuringMachine::parse_rule(const char* buf, Rule& rule) {
-	int i, j;
-	char in, out, dir;
+	int i;
+	int j;
+	char in;
+	char out;
+	char dir;
 	if (sscanf(buf, "q%d %c -> q%d %c %c", &i, &in, &j, &out, &dir) != 5) {
 		return false;
 	}
-
-	if (in != '0' && in != '1') return false;
-	if (out != '0' && out != '1') return false;
-	if (dir != 'L' && dir != 'R' && dir != 'N') return false;
-
+	if (in != '0' && in != '1') {
+		return false;
+	} 
+	if (out != '0' && out != '1') {
+		return false;
+	}
+	if (dir != 'L' && dir != 'R' && dir != 'N') { 
+		return false;
+	}
 	rule.curr_state_ = i;
 	rule.in_ = in;
 	rule.out_ = out;
@@ -97,7 +103,8 @@ void TuringMachine::parse_file(const char* filename, int& max_state) {
 		char buf[30];
 		file.getline(buf, 30);
 
-		int i, j;
+		int i;
+		int j;
 		sscanf(buf, "q%d %*d -> q%d %*d %*c", &i, &j);
 		max_state = std::max(max_state, std::max(i, j));
 	}
@@ -109,7 +116,7 @@ ull TuringMachine::calc(std::string &tape, ull maxsteps) {
 		bool found_next = false;
 		char curr_in = tape[head_pos_];
 		for (int i = 0; i < max_state_ * 2 + 2; ++i) {
-			if (rules_[i].move_) {
+			if (rules_[i].move_ != 0) {
 
 				if (rules_[i].curr_state_ == current_state_ && rules_[i].in_ == curr_in) {
 					tape[head_pos_] = rules_[i].out_;

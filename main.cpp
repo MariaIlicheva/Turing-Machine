@@ -26,7 +26,9 @@ int main(int argc, char* argv[]){
 		int start = TM.getHeadPos();
 		int last = -1;
 		for (int i = 0; i < tape_size; ++i) {
-			if (tape[start] == '1') last = start;
+			if (tape[start] == '1') {
+				last = start;
+			}
 			start = (start + 1) % tape_size;
 		}
 		if (last == -1) {
