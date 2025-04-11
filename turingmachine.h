@@ -24,8 +24,8 @@ class TuringMachine {
 	int max_state_; //длина массива правил
 
 	void load_rules(const char* filename);
-	bool parse_rule(const char* buf, Rule& rule);
-	void parse_file(const char* filename, int& max_state);
+	static bool parse_rule(const char* buf, Rule& rule);
+	static void parse_file(const char* filename, int& max_state);
 
 public:
     TuringMachine(int tape_size, const char* filename);

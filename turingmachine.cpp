@@ -61,9 +61,9 @@ void TuringMachine::load_rules(const char* filename) { //вызывается в
 			first = false;
 		}
 		if (rule.in_ == '0') {
-			rules_[2*rule.curr_state_] = rule;
+			rules_[static_cast<ptrdiff_t>(2*rule.curr_state_)] = rule;
 		} else {
-			rules_[2*rule.curr_state_+1] = rule;
+			rules_[static_cast<ptrdiff_t>(2*rule.curr_state_+1)] = rule;
 		}
 	}
 	file.close(); 
