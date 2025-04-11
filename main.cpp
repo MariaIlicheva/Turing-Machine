@@ -1,5 +1,6 @@
 #include <iostream>
 #include <fstream>
+#include <cstring>
 #include "turingmachine.h"
 
 int main(int argc, char* argv[]){
