@@ -30,24 +30,21 @@ int main(int argc, char* argv[]){
 			start = (start + 1) % tape_size;
 		}
 		if (last == -1) {
-			std::cout << 0 << std::endl;
+			std::cout << 0 << '\n';
 			return 0;
 		}
 
-		char * result = new char[tape_size];
-		memset(result, 0, tape_size);
+		char * result = new char[tape_size+1];
+		memset(result, 0, tape_size+1);
 		int i = 0;
 		start = TM.getHeadPos();
-		//std::cout << "start: " << start << " last: " << last << '\n';
 		while (true) {
 			result[i] = tape[start];
-			//std::cout << result << std::endl;
 			i++;
 			if (start == last) {
 				break;
 			}
 			start = (start + 1) % tape_size;
-			//std::cout << "start " <<  start << '\n';
 		}
 		result[i] = '\0';
 		std::cout << result << '\n';
