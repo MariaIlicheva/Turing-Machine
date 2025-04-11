@@ -29,7 +29,7 @@ int main(int argc, char* argv[]){
 			start = (start + 1) % tape_size;
 		}
 		if (last == -1) {
-			std::cout << 0;
+			std::cout << 0 << std::endl;
 			return 0;
 		}
 
