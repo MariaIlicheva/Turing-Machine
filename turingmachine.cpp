@@ -1,7 +1,7 @@
 #include "turingmachine.h"
 #include <string>
 #include <fstream>
-#include <iostream>
+#include <iostream> 
 #include <cstring>
 #define ull unsigned long long
 
@@ -9,6 +9,7 @@ TuringMachine::TuringMachine(int tape_size, const char* filename)
 	: tape_size_(tape_size), rules_(nullptr), head_pos_(0), current_state_(0), current_step_(0), max_state_(0)  { 
 	load_rules(filename);
 }
+
 TuringMachine::~TuringMachine() {
     delete[] rules_;
 }
@@ -35,12 +36,6 @@ TuringMachine &TuringMachine::operator=(const TuringMachine &other) {
 }
 
 void TuringMachine::load_rules(const char* filename) { //вызывается в конструкторе 
-	std::ifstream file(filename);
-
-	if (!file.is_open()) {
-		std::cerr << "can not open program file";
-		throw std::out_of_range("ea");
-	}
 
 	parse_file(filename, max_state_);
 
@@ -110,6 +105,9 @@ void TuringMachine::parse_file(const char* filename, int& max_state) {
 	}
 	file.close();
 }
+
+
+
 
 ull TuringMachine::calc(std::string &tape, ull maxsteps) {
 	while (current_step_ < maxsteps) {

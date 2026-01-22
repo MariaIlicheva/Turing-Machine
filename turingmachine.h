@@ -20,7 +20,7 @@ class TuringMachine {
 	Rule* rules_; // правила машины rules, массив типа rule Rule* rules = new Rule[max_state_+1]
 	int head_pos_; // текущее положение головки head_pos
 	int current_state_;// текущее состояние машины current_state
-	ull current_step_; // текущее количество тактов (количество выполненых шагов) 
+	ull current_step_; // текущее количество тактов (количество выполненых шагов)
 	int max_state_; //длина массива правил
 
 	void load_rules(const char* filename);

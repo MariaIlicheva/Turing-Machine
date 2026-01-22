@@ -77,6 +77,3 @@ q2 1 -> q3 1 L
 
 Требования:
 * Пользоваться сторонними библиотеками при выполнении задания запрещено (исключение `std::string` для передачи агрумента метода calc и возвращения результата работы этого метода).
-
-[^1]: [Tiber Rado. On non-computable functions](https://gwern.net/doc/cs/computable/1962-rado.pdf)
-[^2]: [Busy beaver](https://en.wikipedia.org/wiki/Busy_beaver)
